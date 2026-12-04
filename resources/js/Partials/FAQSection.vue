@@ -1,5 +1,9 @@
 <script setup>
+import { ref } from 'vue';
 import CollapsableFAQ from '@/Components/CollapsableFAQ.vue';
+
+// Selalu tepat 1 FAQ terbuka; default FAQ pertama
+const activeIndex = ref(0);
 
 const QnAList = [
     {
@@ -26,9 +30,11 @@ const QnAList = [
     <section id="FAQ" class="">
         <div class="place-items-center grid h-full">
             <div class="relative pt-28 pb-32 container">
-                <h1 class="font-display text-black md:text-center leading-none">FAQ</h1>
-                <p class="text-body md:text-center leading-relaxed">Frequently Asked Question</p>
-                <CollapsableFAQ v-for="(QA, index) in QnAList" :key="index" :question="QA.question" :answer="QA.answer" />
+                <h2 class="font-display text-[5rem] text-black md:text-[17vh] text-center leading-none">FAQ</h2>
+                <p class="text-body text-center leading-relaxed">Frequently Asked Question</p>
+                <div class="border-black/10 mx-auto mt-12 border-y divide-y divide-black/10 max-w-3xl">
+                    <CollapsableFAQ v-for="(QA, index) in QnAList" :key="index" :item-id="`faq-${index}`" :question="QA.question" :answer="QA.answer" :is-open="activeIndex === index" @select="activeIndex = index" />
+                </div>
             </div>
         </div>
     </section>
