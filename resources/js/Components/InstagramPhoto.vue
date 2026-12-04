@@ -2,7 +2,7 @@
 import { TransitionRoot, TransitionChild, Dialog, DialogPanel } from '@headlessui/vue';
 import { ref } from 'vue'
 
-import { PhArrowUpRight } from "@phosphor-icons/vue";
+import { PhArrowUpRight, PhX } from "@phosphor-icons/vue";
 
 const props = defineProps({
     image_url : String
@@ -14,13 +14,13 @@ function toggleModal() { isOpen.value = !isOpen.value; }
 </script>
 
 <template>
-    <div @click="toggleModal()">
-        <div class="col-span-1 aspect-square bg-cover bg-center relative hover:shadow-lg hover:-translate-y-1 transition-all" :style="`background-image: url(${image_url});`">
-            <div class="absolute bottom-0 right-0 w-6 aspect-square bg-white grid place-items-center"><ph-arrow-up-right :size="22" /></div>
-        </div>
-    </div>
+    <button type="button" @click="toggleModal()" aria-label="Perbesar foto galeri" class="block w-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2">
+        <span class="block aspect-square bg-cover bg-center relative hover:shadow-lg hover:-translate-y-1 transition-all" :style="`background-image: url(${image_url});`">
+            <span class="absolute bottom-0 right-0 w-6 aspect-square bg-white grid place-items-center" aria-hidden="true"><ph-arrow-up-right :size="22" /></span>
+        </span>
+    </button>
     <TransitionRoot appear :show="isOpen" as="template">
-        <Dialog as="div" @close="toggleModal()" class="relative z-10">
+        <Dialog as="div" @close="toggleModal()" class="relative z-40">
             <TransitionChild
                 as="template"
                 enter="duration-300 ease-out"
@@ -43,8 +43,11 @@ function toggleModal() { isOpen.value = !isOpen.value; }
                         leave-from="opacity-100 scale-100"
                         leave-to="opacity-0 scale-95"
                     >
-                        <DialogPanel class="w-full max-w-md md:max-w-5xl transform overflow-hidden bg-white text-left align-middle shadow-xl transition-all" >
-                            <img :src="image_url" alt="">
+                        <DialogPanel class="relative w-full max-w-md md:max-w-5xl transform overflow-hidden bg-white text-left align-middle shadow-xl transition-all" >
+                            <button type="button" @click="toggleModal()" aria-label="Tutup foto" class="absolute top-2 right-2 w-10 aspect-square rounded-full bg-white/90 hover:bg-white grid place-items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-black">
+                                <ph-x :size="20" />
+                            </button>
+                            <img :src="image_url" alt="Foto pemasangan Scuto Window Film">
                         </DialogPanel>
                     </TransitionChild>
                 </div>
