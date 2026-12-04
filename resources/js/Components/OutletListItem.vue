@@ -1,21 +1,29 @@
 <script setup>
-import { TransitionRoot, TransitionChild, Dialog, DialogPanel } from '@headlessui/vue';
-import { ref } from 'vue'
+import {
+    TransitionRoot,
+    TransitionChild,
+    Dialog,
+    DialogPanel,
+} from "@headlessui/vue";
+import { ref } from "vue";
 
 const props = defineProps({
-    name : String,
-    province : String,
-    address : String,
-})
+    name: String,
+    province: String,
+    address: String,
+});
 
-const isOpen = ref(false)
-function toggleModal() { isOpen.value = !isOpen.value; }
-
+const isOpen = ref(false);
+function toggleModal() {
+    isOpen.value = !isOpen.value;
+}
 </script>
 
 <template>
     <div @click="toggleModal()">
-        <p class="cursor-pointer hover:text-black/50 transition-all">{{ name }}</p>
+        <p class="cursor-pointer hover:text-black/50 transition-all">
+            {{ name }}
+        </p>
     </div>
     <TransitionRoot appear :show="isOpen" as="template">
         <Dialog as="div" @close="toggleModal()" class="relative z-10">
@@ -31,7 +39,9 @@ function toggleModal() { isOpen.value = !isOpen.value; }
                 <div class="fixed inset-0 bg-black/50" />
             </TransitionChild>
             <div class="fixed inset-0 overflow-y-auto">
-                <div class="flex min-h-full items-center justify-center p-4 text-center">
+                <div
+                    class="flex min-h-full items-center justify-center p-4 text-center"
+                >
                     <TransitionChild
                         as="template"
                         enter="duration-300 ease-out"
@@ -41,7 +51,9 @@ function toggleModal() { isOpen.value = !isOpen.value; }
                         leave-from="opacity-100 scale-100"
                         leave-to="opacity-0 scale-95"
                     >
-                        <DialogPanel class="w-full max-w-md transform overflow-hidden rounded-2xl bg-white text-left align-middle shadow-xl transition-all p-4" >
+                        <DialogPanel
+                            class="w-full max-w-md transform overflow-hidden rounded-2xl bg-white text-left align-middle shadow-xl transition-all p-4"
+                        >
                             <p>{{ address }}</p>
                         </DialogPanel>
                     </TransitionChild>

@@ -52,7 +52,12 @@ function restoreFocus() {
             ><ph-arrows-out :size="16"
         /></span>
     </button>
-    <TransitionRoot appear :show="isOpen" as="template" @after-leave="restoreFocus">
+    <TransitionRoot
+        appear
+        :show="isOpen"
+        as="template"
+        @after-leave="restoreFocus"
+    >
         <Dialog as="div" @close="toggleModal()" class="relative z-40">
             <TransitionChild
                 as="template"

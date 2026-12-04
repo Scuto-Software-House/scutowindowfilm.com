@@ -4,7 +4,9 @@
         class="bg-white pt-20 md:pt-28 pb-12 md:pb-16"
     >
         <div class="container">
-            <div class="items-center gap-10 md:gap-12 lg:gap-16 grid md:grid-cols-[2fr_3fr]">
+            <div
+                class="items-center gap-10 md:gap-12 lg:gap-16 grid md:grid-cols-[2fr_3fr]"
+            >
                 <img
                     src="../../images/Image Tentang Kami.jpg"
                     alt="Pemasangan Scuto Window Film"
